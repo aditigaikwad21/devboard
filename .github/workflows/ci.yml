@@ -20,17 +20,17 @@ jobs:
           cache-dependancy-path: frontend\package-lock.json
 
       - name: Install dependencies
-        working-directory: ./frontend
+        working-directory: ./frontend/package-lock.json
         run: |
           npm ci
           npm run build
 
       - name: Run Linter
-        working-directory: ./frontend
+        working-directory: ./frontend/package-lock.json
         run: npm run lint
 
       - name: Run Tests
-        working-directory: ./frontend
+        working-directory: ./frontend/package-lock.json
         run: npm run test
 
 
