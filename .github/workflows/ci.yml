@@ -19,8 +19,11 @@ jobs:
           node-version: '24' 
           cache-dependancy-path: frontend\package-lock.json
 
-      - name: Install node PAckages
-        uses: npm install
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run build
 
       - name: Run Linter
         uses: npm run lint
