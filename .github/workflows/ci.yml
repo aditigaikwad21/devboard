@@ -41,9 +41,9 @@ jobs:
 
       - name: docker build and push
         uses: docker/build-push-action@v7
-        context: ./frontend
-        file: ./frontend/Dockerfile
         with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
 
