@@ -1,0 +1,41 @@
+#to lint test and build for frontend and backend
+
+name: CI
+
+on:
+  push:
+    branches:[advances]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/Checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24' 
+          cache-dependancy-path: frontend\package-lock.json
+
+      - name: Install node PAckages
+        uses: npm CI
+
+      - name: Run Linter
+        uses: npm run lint
+
+      - name: Run Tests
+        uses: npm run test
+
+
+      - test:
+      - push:
+
+
+  backend:
+    steps:
+      - Lint:
+      - build:
+      - test:
+      - push:
