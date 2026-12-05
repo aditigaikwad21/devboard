@@ -20,7 +20,7 @@ jobs:
           cache-dependancy-path: frontend\package-lock.json
 
       - name: Install node PAckages
-        uses: npm CI
+        uses: npm install
 
       - name: Run Linter
         uses: npm run lint
