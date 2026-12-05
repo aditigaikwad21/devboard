@@ -29,13 +29,13 @@ jobs:
         uses: npm run test
 
 
-      - test:
-      - push:
+  #     - test:
+  #     - push:
 
 
-  backend:
-    steps:
-      - Lint:
-      - build:
-      - test:
-      - push:
+  # backend:
+  #   steps:
+  #     - Lint:
+  #     - build:
+  #     - test:
+  #     - push:
