@@ -14,7 +14,7 @@ jobs:
         uses: actions/Checkout@v7
 
       - name: Set up Node.js easily
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: '24' 
           cache-dependancy-path: frontend\package-lock.json
