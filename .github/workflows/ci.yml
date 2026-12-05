@@ -17,20 +17,20 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '24' 
-          working-directory: frontend/package-lock.json
+          cache-dependancy-path: frontend\package-lock.json
 
       - name: Install dependencies
-        working-directory: frontend/package-lock.json
+        working-directory: ./frontend
         run: |
           npm ci
           npm run build
 
       - name: Run Linter
-        working-directory: frontend/package-lock.json
+        working-directory: ./frontend
         run: npm run lint
 
       - name: Run Tests
-        working-directory: frontend/package-lock.json
+        working-directory: ./frontend
         run: npm run test
 
 
