@@ -33,9 +33,19 @@ jobs:
         working-directory: ./frontend
         run: npm run test
 
+      - name: Login to Docker Hub
+        run: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-  #     - test:
-  #     - push:
+      - name: docker build and push
+        run: docker/build-push-action@v7
+        context: frontend\Dockerfile
+        with:
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
+
 
 
   # backend:
