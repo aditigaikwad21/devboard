@@ -47,11 +47,52 @@ jobs:
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
 
+  backend: 
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.26' 
+          cache: true
+          cache-dependancy-path: backend/go.sum
 
-  # backend:
-  #   steps:
-  #     - Lint:
-  #     - build:
-  #     - test:
-  #     - push:
+      - name: Install dependencies
+        working-directory: ./backend
+        run: go mod download
+
+      - name: Run Formatter Checker
+        working-directory: ./backend
+        run: |
+            test -z "$(gofmt -l .)"
+
+      - name: Run Linter
+        uses: golangci/golangci-lint-action@v9
+        with: 
+              version: latest 
+              working-directory: ./backend
+        
+      - name: Run Tests
+        working-directory: ./backend
+        run: go test -v ./...
+
+      - name: Build Backend
+        working-directory: ./backend
+        run: go build -v ./...
+              
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: docker build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-backend:latest
+
